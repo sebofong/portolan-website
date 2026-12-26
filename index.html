@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portolan, a travel app coming to iPhone</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://wfsakmpbbkvitjvhlpul.supabase.co; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Portolan is an iPhone app for people who travel with friends. Leave your email and hear once, the day it comes out.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Portolan">
+<meta property="og:title" content="Portolan, a travel app coming to iPhone">
+<meta property="og:description" content="Portolan is an iPhone app for people who travel with friends. Leave your email and hear once, the day it comes out.">
+<meta property="og:url" content="https://getportolan.app/">
+<meta property="og:image" content="https://getportolan.app/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gold and blue globe next to the words: Every country you’ve been to, ranked.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B53C7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1B33" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/mark-dark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="top">
+  <svg class="rays" aria-hidden="true"></svg>
+  <div class="wrap top">
+    <span class="brand"><img src="img/mark-dark.svg" alt="" width="40" height="40">Portolan</span>
+    <span class="soon">Coming to iPhone</span>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="pitch">
+      <h1>Every country <span>you’ve been to,</span> ranked.</h1>
+      <p class="lede">Portolan is an iPhone app for people who travel with friends. Rank the places you’ve been, follow your friends’ trips and draw your journey on the map as it happens.</p>
+
+      <div class="panel" id="join">
+        <form id="form" novalidate>
+          <label for="email">Get an email the day it comes out</label>
+          <div class="row">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-describedby="error note" required>
+            <button class="key solid" id="send" type="submit">Join the waiting list</button>
+          </div>
+          <p class="trap" aria-hidden="true"><label>Website <input id="website" name="website" tabindex="-1" autocomplete="off"></label></p>
+          <p class="error" id="error" role="alert"></p>
+          <noscript><p class="error">This needs JavaScript. You can also write to hello@getportolan.app and we’ll add you.</p></noscript>
+          <p class="note" id="note">One email on launch day, nothing else. <a href="#privacy">How we use your email</a></p>
+        </form>
+        <div class="done" id="done" hidden>
+          <svg class="stamp" viewBox="86 86 852 852" aria-hidden="true"><circle class="a" cx="512" cy="512" r="400" stroke-width="44"/><circle cx="512" cy="512" r="337" stroke="#FFD23F" stroke-width="28"/><path class="b" d="M756.3 365.2A285 285 0 1 1 658.8 267.7" stroke-width="14" stroke-linecap="round"/><g transform="translate(542 482) rotate(45) scale(.735)"><path class="d" transform="scale(-1 1)" d="M0-330C30-306 46-258 46-206V-104L322 84Q344 100 344 126V146Q344 158 332 154L46 66 38 214 112 270Q122 278 122 292V304Q122 315 111 312L0 284Z"/><path class="c" d="M0-330C30-306 46-258 46-206V-104L322 84Q344 100 344 126V146Q344 158 332 154L46 66 38 214 112 270Q122 278 122 292V304Q122 315 111 312L0 284Z"/></g></svg>
+          <div>
+            <h2 id="done-title" tabindex="-1">You’re on the list</h2>
+            <p>We’ll write to <b id="who"></b> the day Portolan comes out.</p>
+            <button class="link" id="again" type="button">Use a different email</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="globe" id="globe">
+      <svg class="rim" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+      <canvas id="map" tabindex="0" role="application" aria-label="Globe. Turn it with the arrow keys. Press Enter to mark the country in the middle." aria-describedby="tally"></canvas>
+      <span class="gloss" aria-hidden="true"></span>
+      <span class="aim" aria-hidden="true"></span>
+      <svg class="spark" viewBox="-40 -40 80 80" aria-hidden="true"><path d="M0-14V-33" transform="rotate(0)"/><path d="M0-16V-25" transform="rotate(30)"/><path d="M0-14V-33" transform="rotate(60)"/><path d="M0-16V-25" transform="rotate(90)"/><path d="M0-14V-33" transform="rotate(120)"/><path d="M0-16V-25" transform="rotate(150)"/><path d="M0-14V-33" transform="rotate(180)"/><path d="M0-16V-25" transform="rotate(210)"/><path d="M0-14V-33" transform="rotate(240)"/><path d="M0-16V-25" transform="rotate(270)"/><path d="M0-14V-33" transform="rotate(300)"/><path d="M0-16V-25" transform="rotate(330)"/></svg>
+    </div>
+    <p class="tally" id="tally" aria-live="polite"><span><b id="count" hidden></b> <span id="said">Tap the countries you’ve been to</span></span> <small id="latest">Drag to turn the globe</small></p>
+  </div>
+</header>
+
+<main>
+<section class="rank">
+  <div class="wrap rank-grid">
+    <div class="phone">
+      <div class="screen">
+        <div class="status" aria-hidden="true"><span>9:41</span><i></i><svg viewBox="0 0 50 14" width="50" height="14"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="4.500" y="5.500" width="3" height="7.500" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/><rect x="13.500" y=".5" width="3" height="12.500" rx="1"/><rect x="24.500" y="1.500" width="21" height="11" rx="3.200" fill="none" stroke="currentColor" stroke-opacity=".5"/><rect x="26.500" y="3.500" width="17" height="7" rx="1.600"/><rect x="47" y="5" width="1.600" height="4" rx=".8" opacity=".5"/></svg></div>
+        <h3 id="ask">Which did you like more?</h3>
+        <div class="pair" id="pair"></div>
+        <button class="key pale" id="close" type="button">Too close to call</button>
+      </div>
+    </div>
+    <div class="rank-side">
+      <h2>You never pick a number</h2>
+      <p>Portolan shows you two places and you choose the one you liked more. From your answers it works out a score out of 100.</p>
+      <ol class="list" id="list"></ol>
+      <p class="hint" id="moved" aria-live="polite">A sample list. Tap a photo on the phone to change it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="track" id="track">
+  <svg id="chart" role="img" aria-label="Chart of the coast of Portugal with a journey drawn as one blue line from Sintra through Óbidos and Coimbra to Porto."></svg>
+  <svg id="path" aria-hidden="true"></svg>
+  <div class="wrap track-top">
+    <h2>One line for the whole trip</h2>
+    <p>Press GO when you leave, pause when you stop and finish when you arrive. Walk, drive or take a train, and Portolan draws your path while it’s open on your screen. Your exact route stays on your phone.</p>
+  </div>
+  <div class="wrap track-foot" id="foot" data-state="ready">
+    <div class="keys">
+      <button class="go" id="go" type="button">GO</button>
+      <button class="go pale" id="finish" type="button" hidden>Finish</button>
+    </div>
+    <dl>
+      <div><dd id="miles">0.0</dd><dt>Miles</dt></div>
+      <div><dd id="time">0:00</dd><dt>Moving time</dt></div>
+    </dl>
+    <div class="says" id="says">
+      <p class="trip-name" id="trip-name" hidden></p>
+      <p class="hint" id="trip-says">A sample trip, Sintra to Porto</p>
+    </div>
+  </div>
+</section>
+
+<section class="cards">
+  <div class="wrap">
+    <div class="cards-head">
+      <h2>Your card changes as you travel</h2>
+      <p>Your first card is Wayfarer, on linen. Travel more and it turns to brass, silver, gold, platinum and obsidian. The first 1,000 people to make an account get their number on it.</p>
+    </div>
+    <ul class="spread" id="spread"></ul>
+    <h3 class="pins-title">Pins for how you travel</h3>
+    <ul class="pins" id="pins"></ul>
+  </div>
+</section>
+
+<section class="privacy" id="privacy">
+  <div class="wrap privacy-grid">
+    <h2>What we do with your email</h2>
+    <div>
+      <p class="big">We write to you once, on the day Portolan comes out. That’s all we use it for.</p>
+      <ul>
+        <li>We don’t sell your email or give it to advertisers. Only the services that keep the list and send that one email handle it for us.</li>
+        <li>We delete the list within 30 days after launch.</li>
+        <li>To come off it sooner, write to <a href="mailto:hello@getportolan.app">hello@getportolan.app</a> and we’ll remove you.</li>
+        <li>Like every website, this one and the services that run it see your IP address. It’s only used to stop spam and keep the page safe, and it isn’t saved with your email.</li>
+        <li>The list is for people aged 13 and older.</li>
+      </ul>
+      <p class="who">Portolan is run by Sebastian Fong and Ethan Yeung.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="foot-line">Want to know when it’s out?</p>
+    <a class="key light" href="#join" id="back">Join the waiting list</a>
+  </div>
+  <div class="wrap small">
+    <span>Portolan, 2026</span>
+    <a href="mailto:hello@getportolan.app">hello@getportolan.app</a>
+    <a href="#privacy">Privacy</a>
+    <details>
+      <summary>Photo and map credits</summary>
+      <ul id="credits"></ul>
+    </details>
+  </div>
+</footer>
+
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
