@@ -6,7 +6,7 @@ const f1 = (n) => n.toFixed(1);
 /* ---------- The form ---------- */
 
 /** Where the emails go. Null in the preview, and then nothing is saved or sent. The key may be public: it can only add to the list. */
-const list = { url: 'https://wfsakmpbbkvitjvhlpul.supabase.co', key: 'sb_publishable_iQ3IkYmQ5ZMYrgKO1o49qw_NHV_5nS4' };
+const list = { url: 'https://yrqoedfcxfyfcqytfzfi.supabase.co', key: 'sb_publishable_MOnWvNRur_VhzkvZ7odilQ_uCJemSB0' };
 
 /** Resolves with "joined", "wrong" or "busy", and throws when the list can't be reached. */
 async function save(email) {
